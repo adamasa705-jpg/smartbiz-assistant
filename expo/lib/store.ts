@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { useToast } from "@/components/ui/Toast";
 
 import * as api from "./api.gen";
+import { tr } from "./i18n";
 import { DEFAULT_BUSINESS_NAME, DEFAULT_CATEGORIES } from "./config";
 import { dayKey, nextNumber, quoteToInvoice } from "./ledger";
 import { diffData, type SyncOp } from "./sync";
@@ -144,7 +145,7 @@ function save(ops: SyncOp[]) {
     } catch {
       if (mine !== generation || failing) return;
       failing = true;
-      useToast().show({ message: "That change could not be saved. Check your connection and try again.", symbol: "exclamationmark.triangle" });
+      useToast().show({ message: tr("That change could not be saved. Check your connection and try again."), symbol: "exclamationmark.triangle" });
       // Shows what the account really holds; changes waiting behind this one are dropped with it.
       await loadData();
       failing = false;

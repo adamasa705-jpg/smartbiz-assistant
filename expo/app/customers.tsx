@@ -7,6 +7,7 @@ import { Avatar, EmptyNote, ListRow, Separator } from "@/components/app/ui";
 import { HeaderActions, SegmentedControl } from "@/components/native";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { useT } from "@/lib/language";
 import { readable } from "@/lib/layout";
 import { amountText, invoiceLines } from "@/lib/ledger";
 import { today, useData } from "@/lib/store";
@@ -15,6 +16,7 @@ import { space, useThemeColors } from "@/lib/theme";
 type Filter = "all" | "owing";
 
 export default function Customers() {
+  const tr = useT();
   const data = useData();
   const c = useThemeColors();
   const insets = useSafeAreaInsets();
@@ -31,7 +33,7 @@ export default function Customers() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-      <HeaderActions actions={[{ icon: "plus", label: "New customer", onPress: () => router.push("/customer/edit") }]} />
+      <HeaderActions actions={[{ icon: "plus", label: tr("New customer"), onPress: () => router.push("/customer/edit") }]} />
       <FlatList
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
@@ -42,11 +44,11 @@ export default function Customers() {
         ItemSeparatorComponent={Separator}
         ListHeaderComponent={
           <View className="gap-item px-margin pb-stack">
-            <Input accessibilityLabel="Search customers" placeholder="Search by name, email or phone" value={query} onChangeText={setQuery} autoCorrect={false} returnKeyType="search" />
+            <Input accessibilityLabel={tr("Search customers")} placeholder={tr("Search by name, email or phone")} value={query} onChangeText={setQuery} autoCorrect={false} returnKeyType="search" />
             <SegmentedControl
               options={[
-                { label: "All customers", value: "all" },
-                { label: "Owing money", value: "owing" },
+                { label: tr("All customers"), value: "all" },
+                { label: tr("Owing money"), value: "owing" },
               ]}
               value={filter}
               onChange={setFilter}
@@ -56,11 +58,11 @@ export default function Customers() {
         ListEmptyComponent={
           data.customers.length === 0 ? (
             <View className="gap-item px-margin py-group">
-              <EmptyNote text="Save the people and businesses you work for, so invoices and quotations fill in their details." />
-              <Button onPress={() => router.push("/customer/edit")}>Add your first customer</Button>
+              <EmptyNote text={tr("Save the people and businesses you work for, so invoices and quotations fill in their details.")} />
+              <Button onPress={() => router.push("/customer/edit")}>{tr("Add your first customer")}</Button>
             </View>
           ) : (
-            <EmptyNote text="No customer matches." />
+            <EmptyNote text={tr("No customer matches.")} />
           )
         }
         renderItem={({ item: x }) => {
@@ -71,7 +73,7 @@ export default function Customers() {
               title={x.name}
               subtitle={x.email || x.phone}
               value={balance > 0 ? amountText(balance) : undefined}
-              note={balance > 0 ? "Owes" : undefined}
+              note={balance > 0 ? tr("Owes") : undefined}
               noteColor={c.warning}
               onPress={() => router.push(`/customer/${x.id}`)}
             />

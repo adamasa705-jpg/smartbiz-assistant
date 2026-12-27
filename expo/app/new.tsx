@@ -4,6 +4,7 @@ import { View } from "react-native";
 
 import { IconDisc, ListRow, Page, Separator } from "@/components/app/ui";
 import { HeaderActions } from "@/components/native";
+import { useT } from "@/lib/language";
 import { useThemeColors } from "@/lib/theme";
 
 const CHOICES: { title: string; subtitle: string; symbol: SFSymbol; href: Href }[] = [
@@ -15,18 +16,19 @@ const CHOICES: { title: string; subtitle: string; symbol: SFSymbol; href: Href }
 ];
 
 export default function New() {
+  const tr = useT();
   const c = useThemeColors();
   return (
     <Page gap={0}>
-      <HeaderActions actions={[{ icon: "xmark", label: "Close", onPress: () => router.back() }]} />
+      <HeaderActions actions={[{ icon: "xmark", label: tr("Close"), onPress: () => router.back() }]} />
       <View className="-mx-margin">
         {CHOICES.map((choice, i) => (
           <View key={choice.title}>
             {i ? <Separator /> : null}
             <ListRow
               leading={<IconDisc symbol={choice.symbol} tone={c.primary} />}
-              title={choice.title}
-              subtitle={choice.subtitle}
+              title={tr(choice.title)}
+              subtitle={tr(choice.subtitle)}
               chevron
               onPress={() => router.replace(choice.href)}
             />

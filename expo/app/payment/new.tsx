@@ -6,6 +6,7 @@ import { DateField, HeaderActions } from "@/components/native";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
+import { useT } from "@/lib/language";
 import { CURRENCY_LABEL } from "@/lib/config";
 import { success } from "@/lib/haptics";
 import { dayKey, fromDay, invoiceLines, money, parseAmount } from "@/lib/ledger";
@@ -13,6 +14,7 @@ import { PAYMENT_METHODS } from "@/lib/config";
 import { actions, newId, today, useData } from "@/lib/store";
 
 export default function NewPayment() {
+  const tr = useT();
   const params = useLocalSearchParams<{ invoiceId?: string }>();
   const data = useData();
   const toast = useToast();
@@ -30,37 +32,37 @@ export default function NewPayment() {
   const left = line && value !== null ? Math.max(0, line.balance - value) : null;
 
   function save() {
-    if (!line) return setError("Choose the invoice this payment is for.");
-    if (value === null || value <= 0) return setError("Enter the amount received.");
-    if (value > line.balance + 0.005) return setError(`That is more than the ${money(line.balance)} still owed on this invoice.`);
+    if (!line) return setError(tr("Choose the invoice this payment is for."));
+    if (value === null || value <= 0) return setError(tr("Enter the amount received."));
+    if (value > line.balance + 0.005) return setError(tr("That is more than the {amount} still owed on this invoice.", { amount: money(line.balance) }));
     actions.addPayment({ id: newId(), invoiceId: line.invoice.id, amount: value, date, method });
     success();
-    toast.show({ message: left === 0 ? `${line.invoice.number} is paid in full` : `Payment recorded, ${money(left ?? 0)} left`, symbol: "checkmark.circle" });
+    toast.show({ message: left === 0 ? tr("{number} is paid in full", { number: line.invoice.number }) : tr("Payment recorded, {amount} left", { amount: money(left ?? 0) }), symbol: "checkmark.circle" });
     router.back();
   }
 
   return (
     <Page>
-      <HeaderActions actions={[{ icon: "xmark", label: "Close", onPress: () => router.back() }]} />
+      <HeaderActions actions={[{ icon: "xmark", label: tr("Close"), onPress: () => router.back() }]} />
       {open.length === 0 ? (
-        <Text className="text-[17px] text-muted-foreground">Every invoice is paid. A payment is recorded against an invoice that still has a balance.</Text>
+        <Text className="text-[17px] text-muted-foreground">{tr("Every invoice is paid. A payment is recorded against an invoice that still has a balance.")}</Text>
       ) : (
         <>
           <MenuField
-            label="Invoice"
-            value={line ? `${line.invoice.number}, ${names.get(line.invoice.customerId) ?? ""}` : "Choose"}
+            label={tr("Invoice")}
+            value={line ? `${line.invoice.number}, ${names.get(line.invoice.customerId) ?? ""}` : tr("Choose")}
             z={30}
             actions={open.map((l) => ({
-              label: `${l.invoice.number}, ${names.get(l.invoice.customerId) ?? "Customer"}`,
+              label: `${l.invoice.number}, ${names.get(l.invoice.customerId) ?? tr("Customer")}`,
               onPress: () => (setInvoiceId(l.invoice.id), setAmount(String(l.balance)), setError("")),
             }))}
           />
-          {line ? <Fact label="Still owed on this invoice" value={money(line.balance)} /> : null}
-          <Field label={`Amount received (${CURRENCY_LABEL})`} value={amount} onChangeText={(t) => (setAmount(t), setError(""))} keyboardType="decimal-pad" error={error} />
-          {left !== null && left > 0 ? <Text className="text-[15px] text-muted-foreground">{`Part payment: ${money(left)} will remain to be paid.`}</Text> : null}
-          <MenuField label="Paid by" value={method} z={20} actions={PAYMENT_METHODS.map((m) => ({ label: m, onPress: () => setMethod(m) }))} />
-          <DateField label="Date" value={fromDay(date)} onChange={(d) => setDate(dayKey(d))} />
-          <Button onPress={save}>Save payment</Button>
+          {line ? <Fact label={tr("Still owed on this invoice")} value={money(line.balance)} /> : null}
+          <Field label={tr("Amount received ({currency})", { currency: CURRENCY_LABEL })} value={amount} onChangeText={(t) => (setAmount(t), setError(""))} keyboardType="decimal-pad" error={error} />
+          {left !== null && left > 0 ? <Text className="text-[15px] text-muted-foreground">{tr("Part payment: {amount} will remain to be paid.", { amount: money(left) })}</Text> : null}
+          <MenuField label={tr("Paid by")} value={tr(method)} z={20} actions={PAYMENT_METHODS.map((m) => ({ label: tr(m), onPress: () => setMethod(m) }))} />
+          <DateField label={tr("Date")} value={fromDay(date)} onChange={(d) => setDate(dayKey(d))} />
+          <Button onPress={save}>{tr("Save payment")}</Button>
         </>
       )}
     </Page>

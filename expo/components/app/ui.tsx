@@ -7,6 +7,7 @@ import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { MenuButton } from "@/components/native";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
+import { setLang, useLang, useT } from "@/lib/language";
 import { readable } from "@/lib/layout";
 import { money, totals, type InvoiceStatus } from "@/lib/ledger";
 import { symbolProps } from "@/lib/symbols";
@@ -137,14 +138,15 @@ const QUOTE_WORDS: Record<QuoteStatus, string> = { pending: "Pending", accepted:
 
 /** The word and color for an invoice's or a quotation's state, the same wherever it shows. */
 export function useStatusLook() {
+  const tr = useT();
   const c = useThemeColors();
   return {
     invoice: (s: InvoiceStatus) => ({
-      label: INVOICE_WORDS[s],
+      label: tr(INVOICE_WORDS[s]),
       color: s === "paid" ? c.positive : s === "overdue" ? c.destructive : s === "partial" ? c.warning : c.mutedForeground,
     }),
     quote: (s: QuoteStatus) => ({
-      label: QUOTE_WORDS[s],
+      label: tr(QUOTE_WORDS[s]),
       color: s === "accepted" ? c.positive : s === "rejected" ? c.destructive : c.warning,
     }),
   };
@@ -202,14 +204,15 @@ export function Fact({ label, value, strong, color }: { label: string; value: st
 
 /** Subtotal, discount, tax and total for a set of lines, worked out as they change. */
 export function TotalsBlock({ items, taxRate, discountRate }: { items: LineItem[]; taxRate: number; discountRate: number }) {
+  const tr = useT();
   const t = totals({ items, taxRate, discountRate });
   return (
     <View>
-      <Fact label="Subtotal" value={money(t.subtotal)} />
-      {discountRate > 0 ? <Fact label={`Discount (${discountRate}%)`} value={`-${money(t.discount)}`} /> : null}
-      {taxRate > 0 ? <Fact label={`Tax (${taxRate}%)`} value={money(t.tax)} /> : null}
+      <Fact label={tr("Subtotal")} value={money(t.subtotal)} />
+      {discountRate > 0 ? <Fact label={tr("Discount ({rate}%)", { rate: discountRate })} value={`-${money(t.discount)}`} /> : null}
+      {taxRate > 0 ? <Fact label={tr("Tax ({rate}%)", { rate: taxRate })} value={money(t.tax)} /> : null}
       <View className="my-inline h-hairline bg-border" />
-      <Fact label="Total" value={money(t.total)} strong />
+      <Fact label={tr("Total")} value={money(t.total)} strong />
     </View>
   );
 }
@@ -239,4 +242,25 @@ export function ItemLines({ items }: { items: LineItem[] }) {
 
 export function EmptyNote({ text }: { text: string }) {
   return <Text className="px-margin py-group text-center text-[15px] text-muted-foreground">{text}</Text>;
+}
+
+/** FR / EN: the language of the whole app, kept for next time. */
+export function LanguageSwitch() {
+  const lang = useLang();
+  return (
+    <View accessibilityRole="radiogroup" className="flex-row self-start rounded-control bg-secondary">
+      {(["fr", "en"] as const).map((code) => (
+        <Pressable
+          key={code}
+          accessibilityRole="radio"
+          accessibilityState={{ checked: lang === code }}
+          accessibilityLabel={code === "fr" ? "Français" : "English"}
+          onPress={() => setLang(code)}
+          className={cn("min-h-[44px] min-w-[52px] items-center justify-center rounded-control px-item active:opacity-70", lang === code && "bg-primary")}
+        >
+          <Text className={cn("text-[15px] font-semibold", lang === code ? "text-primary-foreground" : "text-muted-foreground")}>{code.toUpperCase()}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
 }

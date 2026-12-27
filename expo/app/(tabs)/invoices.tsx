@@ -6,10 +6,10 @@ import { EmptyNote, ListRow, ScreenTitle, Separator, useStatusLook, useTabInsets
 import { SegmentedControl } from "@/components/native";
 import { TabActionFab } from "@/components/tab-action";
 import { Button } from "@/components/ui/Button";
+import { useT, useTabAction } from "@/lib/language";
 import { readable } from "@/lib/layout";
 import { amountText, invoiceLines, shortDate } from "@/lib/ledger";
 import { today, useData } from "@/lib/store";
-import { tabAction } from "@/lib/tabs";
 
 type Filter = "all" | "unpaid" | "overdue" | "paid";
 const FILTERS: { label: string; value: Filter }[] = [
@@ -20,6 +20,7 @@ const FILTERS: { label: string; value: Filter }[] = [
 ];
 
 export default function Invoices() {
+  const tr = useT();
   const data = useData();
   const pad = useTabInsets();
   const look = useStatusLook();
@@ -40,37 +41,37 @@ export default function Invoices() {
         ItemSeparatorComponent={Separator}
         ListHeaderComponent={
           <View className="gap-inset pb-stack">
-            <ScreenTitle>Invoices</ScreenTitle>
+            <ScreenTitle>{tr("Invoices")}</ScreenTitle>
             <View className="px-margin">
-              <SegmentedControl options={FILTERS} value={filter} onChange={setFilter} />
+              <SegmentedControl options={FILTERS.map((x) => ({ ...x, label: tr(x.label) }))} value={filter} onChange={setFilter} />
             </View>
           </View>
         }
         ListEmptyComponent={
           data.invoices.length === 0 ? (
             <View className="gap-item px-margin py-group">
-              <EmptyNote text="Invoices you send to customers will be listed here, with what is still to be paid." />
-              <Button onPress={() => router.push("/invoice/edit")}>Create your first invoice</Button>
+              <EmptyNote text={tr("Invoices you send to customers will be listed here, with what is still to be paid.")} />
+              <Button onPress={() => router.push("/invoice/edit")}>{tr("Create your first invoice")}</Button>
             </View>
           ) : (
-            <EmptyNote text="No invoices here right now." />
+            <EmptyNote text={tr("No invoices here right now.")} />
           )
         }
         renderItem={({ item: l }) => {
           const s = look.invoice(l.status);
           return (
             <ListRow
-              title={names.get(l.invoice.customerId) ?? "Customer"}
-              subtitle={`${l.invoice.number}, due ${shortDate(l.invoice.dueDate)}`}
+              title={names.get(l.invoice.customerId) ?? tr("Customer")}
+              subtitle={tr("{number}, due {date}", { number: l.invoice.number, date: shortDate(l.invoice.dueDate) })}
               value={amountText(l.status === "partial" || l.status === "overdue" ? l.balance : l.total)}
-              note={l.status === "overdue" && l.paid > 0 ? "Overdue, part paid" : s.label}
+              note={l.status === "overdue" && l.paid > 0 ? tr("Overdue, part paid") : s.label}
               noteColor={s.color}
               onPress={() => router.push(`/invoice/${l.invoice.id}`)}
             />
           );
         }}
       />
-      <TabActionFab action={tabAction} />
+      <TabActionFab action={useTabAction()} />
     </View>
   );
 }

@@ -5,12 +5,14 @@ import { Field, MenuField, Page } from "@/components/app/ui";
 import { DateField, HeaderActions } from "@/components/native";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
+import { useT } from "@/lib/language";
 import { CURRENCY_LABEL } from "@/lib/config";
 import { success } from "@/lib/haptics";
 import { dayKey, fromDay, parseAmount } from "@/lib/ledger";
 import { actions, newId, today, useData } from "@/lib/store";
 
 export default function EditExpense() {
+  const tr = useT();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const data = useData();
   const toast = useToast();
@@ -26,26 +28,26 @@ export default function EditExpense() {
 
   function save() {
     const value = parseAmount(amount);
-    if (value === null || value <= 0) return setError("Enter how much was spent.");
+    if (value === null || value <= 0) return setError(tr("Enter how much was spent."));
     const chosen = adding ? custom.trim() : category;
-    if (!chosen) return setError("Name the new category.");
+    if (!chosen) return setError(tr("Name the new category."));
     actions.saveExpense({ id: existing?.id ?? newId(), amount: value, description: description.trim(), category: chosen, date });
     success();
-    toast.show({ message: "Expense saved", symbol: "checkmark.circle" });
+    toast.show({ message: tr("Expense saved"), symbol: "checkmark.circle" });
     router.back();
   }
   function remove() {
     if (!existing) return;
     const undo = actions.deleteExpense(existing.id);
     router.back();
-    toast.show({ message: "Expense deleted", action: { label: "Undo", onPress: undo } });
+    toast.show({ message: tr("Expense deleted"), action: { label: tr("Undo"), onPress: undo } });
   }
 
   return (
     <Page>
-      <HeaderActions actions={[{ icon: "xmark", label: "Close", onPress: () => router.back() }]} />
+      <HeaderActions actions={[{ icon: "xmark", label: tr("Close"), onPress: () => router.back() }]} />
       <Field
-        label={`Amount (${CURRENCY_LABEL})`}
+        label={tr("Amount ({currency})", { currency: CURRENCY_LABEL })}
         value={amount}
         onChangeText={(t) => (setAmount(t), setError(""))}
         keyboardType="decimal-pad"
@@ -53,21 +55,21 @@ export default function EditExpense() {
         autoFocus={!existing}
         error={error}
       />
-      <Field label="What was it for?" value={description} onChangeText={setDescription} placeholder="Taxi to client, printer ink" />
+      <Field label={tr("What was it for?")} value={description} onChangeText={setDescription} placeholder={tr("Taxi to client, printer ink")} />
       <MenuField
-        label="Category"
-        value={adding ? "New category" : category}
+        label={tr("Category")}
+        value={tr(adding ? "New category" : category)}
         actions={[
-          ...data.categories.map((name) => ({ label: name, onPress: () => (setCategory(name), setAdding(false)) })),
-          { label: "New category", onPress: () => setAdding(true) },
+          ...data.categories.map((name) => ({ label: tr(name), onPress: () => (setCategory(name), setAdding(false)) })),
+          { label: tr("New category"), onPress: () => setAdding(true) },
         ]}
       />
-      {adding ? <Field label="New category name" value={custom} onChangeText={(t) => (setCustom(t), setError(""))} autoCapitalize="sentences" /> : null}
-      <DateField label="Date" value={fromDay(date)} onChange={(d) => setDate(dayKey(d))} />
-      <Button onPress={save}>Save expense</Button>
+      {adding ? <Field label={tr("New category name")} value={custom} onChangeText={(t) => (setCustom(t), setError(""))} autoCapitalize="sentences" /> : null}
+      <DateField label={tr("Date")} value={fromDay(date)} onChange={(d) => setDate(dayKey(d))} />
+      <Button onPress={save}>{tr("Save expense")}</Button>
       {existing ? (
         <Button variant="ghost" onPress={remove}>
-          Delete expense
+          {tr("Delete expense")}
         </Button>
       ) : null}
     </Page>

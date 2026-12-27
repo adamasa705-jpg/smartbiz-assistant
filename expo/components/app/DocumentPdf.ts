@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n";
 import { documentHtml } from "@/lib/documentHtml";
 import { sharePdf } from "@/lib/pdf";
 import { paidFor } from "@/lib/ledger";
@@ -10,9 +11,9 @@ export async function exportDocument(kind: "Invoice" | "Quotation", doc: Invoice
   const customer = data.customers.find((c) => c.id === doc.customerId);
   const paid = kind === "Invoice" ? paidFor(doc.id, data.payments) : 0;
   try {
-    const done = await sharePdf(documentHtml(kind, doc, customer, data.business, paid), `${kind} ${doc.number}`);
-    return done ? null : "PDF needs the latest version of the app";
+    const done = await sharePdf(documentHtml(kind, doc, customer, data.business, paid), `${tr(kind)} ${doc.number}`);
+    return done ? null : tr("PDF needs the latest version of the app");
   } catch {
-    return "The PDF could not be made. Try again.";
+    return tr("The PDF could not be made. Try again.");
   }
 }

@@ -7,6 +7,7 @@ import { EmptyNote, IconDisc, ListRow, MenuField, Separator } from "@/components
 import { SegmentedControl } from "@/components/native";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
+import { useT } from "@/lib/language";
 import { readable } from "@/lib/layout";
 import { addDays, amountText, money, PAYMENT_CATEGORY, periodStart, shortDate, transactions } from "@/lib/ledger";
 import { today, useData } from "@/lib/store";
@@ -17,6 +18,7 @@ const RANGES = ["All dates", "This month", "Last 30 days", "Last 90 days", "This
 type Range = (typeof RANGES)[number];
 
 export default function Transactions() {
+  const tr = useT();
   const data = useData();
   const c = useThemeColors();
   const insets = useSafeAreaInsets();
@@ -34,7 +36,7 @@ export default function Transactions() {
       (kind === "all" || t.kind === kind) &&
       t.date >= from &&
       (!category || t.category === category) &&
-      (!q || t.title.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)),
+      (!q || t.title.toLowerCase().includes(q) || t.category.toLowerCase().includes(q) || tr(t.category).toLowerCase().includes(q)),
   );
   const net = list.reduce((s, t) => s + (t.kind === "in" ? t.amount : -t.amount), 0);
 
@@ -51,38 +53,38 @@ export default function Transactions() {
         ListHeaderComponentStyle={{ zIndex: 10 }}
         ListHeaderComponent={
           <View className="gap-item px-margin pb-stack">
-            <Input accessibilityLabel="Search transactions" placeholder="Search by name or category" value={query} onChangeText={setQuery} autoCorrect={false} returnKeyType="search" />
+            <Input accessibilityLabel={tr("Search transactions")} placeholder={tr("Search by name or category")} value={query} onChangeText={setQuery} autoCorrect={false} returnKeyType="search" />
             <SegmentedControl
               options={[
-                { label: "All", value: "all" },
-                { label: "Money in", value: "in" },
-                { label: "Money out", value: "out" },
+                { label: tr("All"), value: "all" },
+                { label: tr("Money in"), value: "in" },
+                { label: tr("Money out"), value: "out" },
               ]}
               value={kind}
               onChange={setKind}
             />
             <View>
-              <MenuField label="Dates" value={range} z={30} actions={RANGES.map((r) => ({ label: r, onPress: () => setRange(r) }))} />
+              <MenuField label={tr("Dates")} value={tr(range)} z={30} actions={RANGES.map((r) => ({ label: tr(r), onPress: () => setRange(r) }))} />
               <MenuField
-                label="Category"
-                value={category ?? "All categories"}
+                label={tr("Category")}
+                value={tr(category ?? "All categories")}
                 z={20}
                 actions={[
-                  { label: "All categories", onPress: () => setCategory(null) },
-                  { label: PAYMENT_CATEGORY, onPress: () => setCategory(PAYMENT_CATEGORY) },
-                  ...data.categories.map((name) => ({ label: name, onPress: () => setCategory(name) })),
+                  { label: tr("All categories"), onPress: () => setCategory(null) },
+                  { label: tr(PAYMENT_CATEGORY), onPress: () => setCategory(PAYMENT_CATEGORY) },
+                  ...data.categories.map((name) => ({ label: tr(name), onPress: () => setCategory(name) })),
                 ]}
               />
             </View>
-            <Text className="text-[13px] text-muted-foreground">{`${list.length} ${list.length === 1 ? "entry" : "entries"}, net ${money(net)}`}</Text>
+            <Text className="text-[13px] text-muted-foreground">{tr(list.length === 1 ? "{n} entry, net {amount}" : "{n} entries, net {amount}", { n: list.length, amount: money(net) })}</Text>
           </View>
         }
-        ListEmptyComponent={<EmptyNote text={data.payments.length + data.expenses.length === 0 ? "Every payment you receive and expense you record will be listed here." : "Nothing matches these filters."} />}
+        ListEmptyComponent={<EmptyNote text={tr(data.payments.length + data.expenses.length === 0 ? "Every payment you receive and expense you record will be listed here." : "Nothing matches these filters.")} />}
         renderItem={({ item: t }) => (
           <ListRow
             leading={<IconDisc symbol={t.kind === "in" ? "arrow.down" : "arrow.up"} tone={t.kind === "in" ? c.positive : c.mutedForeground} />}
-            title={t.title}
-            subtitle={`${t.category}, ${shortDate(t.date)}`}
+            title={tr(t.title)}
+            subtitle={`${tr(t.category)}, ${shortDate(t.date)}`}
             value={`${t.kind === "in" ? "+" : "-"}${amountText(t.amount)}`}
             valueColor={t.kind === "in" ? c.positive : c.foreground}
             onPress={() => (t.invoiceId ? router.push(`/invoice/${t.invoiceId}`) : router.push(`/expense/edit?id=${t.expenseId}`))}

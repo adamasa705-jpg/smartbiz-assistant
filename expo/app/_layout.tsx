@@ -18,6 +18,7 @@ import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { useLanguageReady, useT } from "../lib/language";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { clearData, loadData, useLoadStatus } from "../lib/store";
 import { useSession } from "../lib/supabase-auth";
@@ -73,6 +74,8 @@ export default function RootLayout() {
   } as const;
   const form = { ...bar, presentation: "modal" } as const;
   const entranceReady = useEntranceReady();
+  const languageReady = useLanguageReady();
+  const tr = useT();
   const { session, loading: checkingSession } = useSession();
   const userId = session?.user.id;
   const signedIn = Boolean(userId);
@@ -97,7 +100,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady || checkingSession) return null;
+  if (!entranceReady || !languageReady || checkingSession) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -124,22 +127,22 @@ export default function RootLayout() {
                       >
                         <Stack.Protected guard={signedIn}>
                           <Stack.Screen name="(tabs)" />
-                          <Stack.Screen name="invoice/[id]" options={{ ...bar, title: "Invoice" }} />
-                          <Stack.Screen name="quote/[id]" options={{ ...bar, title: "Quotation" }} />
-                          <Stack.Screen name="customer/[id]" options={{ ...bar, title: "Customer" }} />
-                          <Stack.Screen name="customers" options={{ ...bar, title: "Customers" }} />
-                          <Stack.Screen name="quotes" options={{ ...bar, title: "Quotations" }} />
-                          <Stack.Screen name="payments" options={{ ...bar, title: "Payments" }} />
-                          <Stack.Screen name="transactions" options={{ ...bar, title: "All transactions" }} />
-                          <Stack.Screen name="plan" options={{ ...bar, title: "Plans" }} />
-                          <Stack.Screen name="new" options={{ ...form, title: "New" }} />
-                          <Stack.Screen name="invoice/edit" options={{ ...form, title: "Invoice" }} />
-                          <Stack.Screen name="quote/edit" options={{ ...form, title: "Quotation" }} />
-                          <Stack.Screen name="customer/edit" options={{ ...form, title: "Customer" }} />
-                          <Stack.Screen name="expense/edit" options={{ ...form, title: "Expense" }} />
-                          <Stack.Screen name="payment/new" options={{ ...form, title: "Record payment" }} />
-                          <Stack.Screen name="business" options={{ ...form, title: "Business details" }} />
-                          <Stack.Screen name="account" options={{ ...bar, title: "Account" }} />
+                          <Stack.Screen name="invoice/[id]" options={{ ...bar, title: tr("Invoice") }} />
+                          <Stack.Screen name="quote/[id]" options={{ ...bar, title: tr("Quotation") }} />
+                          <Stack.Screen name="customer/[id]" options={{ ...bar, title: tr("Customer") }} />
+                          <Stack.Screen name="customers" options={{ ...bar, title: tr("Customers") }} />
+                          <Stack.Screen name="quotes" options={{ ...bar, title: tr("Quotations") }} />
+                          <Stack.Screen name="payments" options={{ ...bar, title: tr("Payments") }} />
+                          <Stack.Screen name="transactions" options={{ ...bar, title: tr("All transactions") }} />
+                          <Stack.Screen name="plan" options={{ ...bar, title: tr("Plans") }} />
+                          <Stack.Screen name="new" options={{ ...form, title: tr("New") }} />
+                          <Stack.Screen name="invoice/edit" options={{ ...form, title: tr("Invoice") }} />
+                          <Stack.Screen name="quote/edit" options={{ ...form, title: tr("Quotation") }} />
+                          <Stack.Screen name="customer/edit" options={{ ...form, title: tr("Customer") }} />
+                          <Stack.Screen name="expense/edit" options={{ ...form, title: tr("Expense") }} />
+                          <Stack.Screen name="payment/new" options={{ ...form, title: tr("Record payment") }} />
+                          <Stack.Screen name="business" options={{ ...form, title: tr("Business details") }} />
+                          <Stack.Screen name="account" options={{ ...bar, title: tr("Account") }} />
                         </Stack.Protected>
                         <Stack.Protected guard={!signedIn}>
                           <Stack.Screen name="sign-in" />

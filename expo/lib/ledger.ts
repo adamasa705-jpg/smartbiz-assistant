@@ -1,4 +1,5 @@
-import { CURRENCY_DECIMALS, CURRENCY_LABEL, LOCALE } from "./config";
+import { CURRENCY_DECIMALS, CURRENCY_LABEL } from "./config";
+import { locale } from "./i18n";
 import type { Data, Day, Invoice, LineItem, Payment, Quote } from "./types";
 
 export const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -33,7 +34,7 @@ export function compactMoney(amount: number): string {
   return String(Math.round(amount));
 }
 export function shortDate(day: Day): string {
-  return fromDay(day).toLocaleDateString(LOCALE, { month: "short", day: "numeric", year: "numeric" });
+  return fromDay(day).toLocaleDateString(locale(), { month: "short", day: "numeric", year: "numeric" });
 }
 
 /** Reads an amount the way people type it: "1 234,50", "1,234.50", "$40". Null when it is not a number. */
@@ -164,8 +165,8 @@ export function monthSeries(data: Data, months: number, now: Date): MonthPoint[]
     const key = dayKey(d).slice(0, 7);
     out.push({
       key,
-      label: d.toLocaleDateString(LOCALE, { month: "short" }),
-      long: d.toLocaleDateString(LOCALE, { month: "long", year: "numeric" }),
+      label: d.toLocaleDateString(locale(), { month: "short" }),
+      long: d.toLocaleDateString(locale(), { month: "long", year: "numeric" }),
       revenue: round2(data.payments.filter((p) => p.date.startsWith(key)).reduce((s, p) => s + p.amount, 0)),
       expenses: round2(data.expenses.filter((e) => e.date.startsWith(key)).reduce((s, e) => s + e.amount, 0)),
     });

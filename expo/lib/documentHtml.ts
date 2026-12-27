@@ -1,3 +1,4 @@
+import { getLang, tr } from "./i18n";
 import { money, shortDate, totals } from "./ledger";
 import type { Business, Customer, Invoice, Quote } from "./types";
 
@@ -14,7 +15,7 @@ export function documentHtml(kind: "Invoice" | "Quotation", doc: Invoice | Quote
     )
     .join("");
   const sum = (label: string, value: string, cls = "") => `<tr class="${cls}"><td>${label}</td><td class="n">${value}</td></tr>`;
-  return `<!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  return `<!doctype html><html lang="${getLang()}"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>${esc(doc.number)}</title>
 <style>
   @page { margin: 18mm; }
@@ -37,21 +38,21 @@ export function documentHtml(kind: "Invoice" | "Quotation", doc: Invoice | Quote
   .foot { margin-top: 40px; color: #54607a; font-size: 11px; }
 </style></head><body>
   <div class="top">
-    <div><div class="biz">${esc(business.name)}</div><div class="muted">${lines([business.address, business.email, business.phone].filter(Boolean).join("\n"))}</div></div>
-    <div style="text-align:right"><h1>${kind}</h1><div class="muted">${esc(doc.number)}</div></div>
+    <div><div class="biz">${esc(tr(business.name))}</div><div class="muted">${lines([business.address, business.email, business.phone].filter(Boolean).join("\n"))}</div></div>
+    <div style="text-align:right"><h1>${tr(kind)}</h1><div class="muted">${esc(doc.number)}</div></div>
   </div>
   <div class="meta">
-    <div><div class="label">${kind === "Invoice" ? "Billed to" : "Prepared for"}</div><strong>${esc(customer?.name ?? "Customer")}</strong><div class="muted">${lines([customer?.address, customer?.email, customer?.phone].filter(Boolean).join("\n"))}</div></div>
-    <div style="text-align:right"><div class="label">Date</div>${shortDate(doc.issueDate)}<div class="label" style="margin-top:8px">${kind === "Invoice" ? "Due" : "Valid until"}</div>${shortDate(doc.dueDate)}</div>
+    <div><div class="label">${tr(kind === "Invoice" ? "Billed to" : "Prepared for")}</div><strong>${esc(customer?.name ?? tr("Customer"))}</strong><div class="muted">${lines([customer?.address, customer?.email, customer?.phone].filter(Boolean).join("\n"))}</div></div>
+    <div style="text-align:right"><div class="label">${tr("Date")}</div>${shortDate(doc.issueDate)}<div class="label" style="margin-top:8px">${tr(kind === "Invoice" ? "Due" : "Valid until")}</div>${shortDate(doc.dueDate)}</div>
   </div>
-  <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr></thead><tbody>${rows}</tbody></table>
+  <table><thead><tr><th>${tr("Description")}</th><th class="n">${tr("Qty")}</th><th class="n">${tr("Price")}</th><th class="n">${tr("Amount")}</th></tr></thead><tbody>${rows}</tbody></table>
   <table class="sums">
-    ${sum("Subtotal", money(t.subtotal))}
-    ${doc.discountRate ? sum(`Discount (${doc.discountRate}%)`, `-${money(t.discount)}`) : ""}
-    ${doc.taxRate ? sum(`Tax (${doc.taxRate}%)`, money(t.tax)) : ""}
-    ${sum("Total", money(t.total), "total")}
-    ${kind === "Invoice" && paid > 0 ? sum("Paid", `-${money(paid)}`) + sum("Balance due", money(Math.max(0, t.total - paid)), "due") : ""}
+    ${sum(tr("Subtotal"), money(t.subtotal))}
+    ${doc.discountRate ? sum(tr("Discount ({rate}%)", { rate: doc.discountRate }), `-${money(t.discount)}`) : ""}
+    ${doc.taxRate ? sum(tr("Tax ({rate}%)", { rate: doc.taxRate }), money(t.tax)) : ""}
+    ${sum(tr("Total"), money(t.total), "total")}
+    ${kind === "Invoice" && paid > 0 ? sum(tr("Paid"), `-${money(paid)}`) + sum(tr("Balance due"), money(Math.max(0, t.total - paid)), "due") : ""}
   </table>
-  <div class="foot">${kind === "Invoice" ? "Thank you for your business." : "This quotation is valid until the date shown above."}</div>
+  <div class="foot">${tr(kind === "Invoice" ? "Thank you for your business." : "This quotation is valid until the date shown above.")}</div>
 </body></html>`;
 }

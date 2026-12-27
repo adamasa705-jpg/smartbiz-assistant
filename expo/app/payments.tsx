@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { EmptyNote, ListRow, Separator, useStatusLook } from "@/components/app/ui";
 import { HeaderActions } from "@/components/native";
 import { Text } from "@/components/ui/Text";
+import { useT } from "@/lib/language";
 import { readable } from "@/lib/layout";
 import { amountText, invoiceLines, money, shortDate, type InvoiceLine } from "@/lib/ledger";
 import { today, useData } from "@/lib/store";
@@ -14,6 +15,7 @@ import type { Payment } from "@/lib/types";
 type Row = { key: string; open?: InvoiceLine; payment?: Payment };
 
 export default function Payments() {
+  const tr = useT();
   const data = useData();
   const c = useThemeColors();
   const insets = useSafeAreaInsets();
@@ -24,14 +26,14 @@ export default function Payments() {
   const received = [...data.payments].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const owed = open.reduce((s, l) => s + l.balance, 0);
 
-  const sections: { title: string; note: string; data: Row[] }[] = [
-    { title: "Outstanding balances", note: open.length ? `${money(owed)} still to collect` : "Everything is paid.", data: open.map((l) => ({ key: `o-${l.invoice.id}`, open: l })) },
-    { title: "Payments received", note: received.length ? "" : "No payments recorded yet.", data: received.map((p) => ({ key: `p-${p.id}`, payment: p })) },
+  const sections: { id: string; title: string; note: string; data: Row[] }[] = [
+    { id: "open", title: tr("Outstanding balances"), note: open.length ? tr("{amount} still to collect", { amount: money(owed) }) : tr("Everything is paid."), data: open.map((l) => ({ key: `o-${l.invoice.id}`, open: l })) },
+    { id: "received", title: tr("Payments received"), note: received.length ? "" : tr("No payments recorded yet."), data: received.map((p) => ({ key: `p-${p.id}`, payment: p })) },
   ];
 
   return (
     <View className="flex-1 bg-background">
-      <HeaderActions actions={[{ icon: "plus", label: "Record payment", onPress: () => router.push("/payment/new") }]} />
+      <HeaderActions actions={[{ icon: "plus", label: tr("Record payment"), onPress: () => router.push("/payment/new") }]} />
       <SectionList
         contentInsetAdjustmentBehavior="automatic"
         className="flex-1"
@@ -40,13 +42,13 @@ export default function Payments() {
         keyExtractor={(r) => r.key}
         stickySectionHeadersEnabled={false}
         ItemSeparatorComponent={Separator}
-        ListEmptyComponent={<EmptyNote text="Payments from customers will be listed here." />}
+        ListEmptyComponent={<EmptyNote text={tr("Payments from customers will be listed here.")} />}
         renderSectionHeader={({ section }) => (
           <View className="px-margin pb-stack pt-group">
             <Text accessibilityRole="header" className="text-[22px] font-bold text-foreground">
               {section.title}
             </Text>
-            {section.title === "Outstanding balances" || section.data.length === 0 ? <Text className="text-[15px] text-muted-foreground">{section.note}</Text> : null}
+            {section.id === "open" || section.data.length === 0 ? <Text className="text-[15px] text-muted-foreground">{section.note}</Text> : null}
           </View>
         )}
         renderItem={({ item }) => {
@@ -55,8 +57,8 @@ export default function Payments() {
             const s = look.invoice(l.status);
             return (
               <ListRow
-                title={names.get(l.invoice.customerId) ?? "Customer"}
-                subtitle={l.paid > 0 ? `${l.invoice.number}, ${money(l.paid)} paid of ${money(l.total)}` : `${l.invoice.number}, due ${shortDate(l.invoice.dueDate)}`}
+                title={names.get(l.invoice.customerId) ?? tr("Customer")}
+                subtitle={l.paid > 0 ? tr("{number}, {paid} paid of {total}", { number: l.invoice.number, paid: money(l.paid), total: money(l.total) }) : tr("{number}, due {date}", { number: l.invoice.number, date: shortDate(l.invoice.dueDate) })}
                 value={amountText(l.balance)}
                 note={s.label}
                 noteColor={s.color}
@@ -68,8 +70,8 @@ export default function Payments() {
           const invoice = invoices.get(p.invoiceId);
           return (
             <ListRow
-              title={(invoice && names.get(invoice.customerId)) ?? "Customer"}
-              subtitle={`${invoice?.number ?? "Invoice"}, ${p.method}, ${shortDate(p.date)}`}
+              title={(invoice && names.get(invoice.customerId)) ?? tr("Customer")}
+              subtitle={`${invoice?.number ?? tr("Invoice")}, ${tr(p.method)}, ${shortDate(p.date)}`}
               value={`+${amountText(p.amount)}`}
               valueColor={c.positive}
               onPress={() => router.push(`/invoice/${p.invoiceId}`)}

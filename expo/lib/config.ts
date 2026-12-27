@@ -5,3 +5,8 @@ export const LOCALE = "en-US";
 
 /** Free plan allowance. Shown on the Plan screen; nothing is blocked until Premium can be bought. */
 export const FREE_INVOICES_PER_MONTH = 5;
+
+/** Suggested the first time; each business adds its own as it records expenses. */
+export const DEFAULT_CATEGORIES = ["Rent", "Software", "Internet & phone", "Travel", "Marketing", "Supplies", "Bank fees", "Other"];
+export const PAYMENT_METHODS = ["Bank transfer", "Cash", "Card", "Mobile money", "Other"];
+export const DEFAULT_BUSINESS_NAME = "Your Business Name";

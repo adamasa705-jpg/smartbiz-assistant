@@ -10,33 +10,214 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicBusinessRouteImport } from './routes/api/public/business'
+import { Route as ApiPublicCustomersRouteImport } from './routes/api/public/customers'
+import { Route as ApiPublicDataRouteImport } from './routes/api/public/data'
+import { Route as ApiPublicExpensesRouteImport } from './routes/api/public/expenses'
+import { Route as ApiPublicInvoicesRouteImport } from './routes/api/public/invoices'
+import { Route as ApiPublicPaymentsRouteImport } from './routes/api/public/payments'
+import { Route as ApiPublicQuotesRouteImport } from './routes/api/public/quotes'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicCustomersIdRouteImport } from './routes/api/public/customers.$id'
+import { Route as ApiPublicExpensesIdRouteImport } from './routes/api/public/expenses.$id'
+import { Route as ApiPublicInvoicesIdRouteImport } from './routes/api/public/invoices.$id'
+import { Route as ApiPublicPaymentsIdRouteImport } from './routes/api/public/payments.$id'
+import { Route as ApiPublicQuotesIdRouteImport } from './routes/api/public/quotes.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBusinessRoute = ApiPublicBusinessRouteImport.update({
+  id: '/api/public/business',
+  path: '/api/public/business',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCustomersRoute = ApiPublicCustomersRouteImport.update({
+  id: '/api/public/customers',
+  path: '/api/public/customers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDataRoute = ApiPublicDataRouteImport.update({
+  id: '/api/public/data',
+  path: '/api/public/data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicExpensesRoute = ApiPublicExpensesRouteImport.update({
+  id: '/api/public/expenses',
+  path: '/api/public/expenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicInvoicesRoute = ApiPublicInvoicesRouteImport.update({
+  id: '/api/public/invoices',
+  path: '/api/public/invoices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPaymentsRoute = ApiPublicPaymentsRouteImport.update({
+  id: '/api/public/payments',
+  path: '/api/public/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicQuotesRoute = ApiPublicQuotesRouteImport.update({
+  id: '/api/public/quotes',
+  path: '/api/public/quotes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCustomersIdRoute = ApiPublicCustomersIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicCustomersRoute,
+} as any)
+const ApiPublicExpensesIdRoute = ApiPublicExpensesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicExpensesRoute,
+} as any)
+const ApiPublicInvoicesIdRoute = ApiPublicInvoicesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicInvoicesRoute,
+} as any)
+const ApiPublicPaymentsIdRoute = ApiPublicPaymentsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicPaymentsRoute,
+} as any)
+const ApiPublicQuotesIdRoute = ApiPublicQuotesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicQuotesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/business': typeof ApiPublicBusinessRoute
+  '/api/public/customers': typeof ApiPublicCustomersRouteWithChildren
+  '/api/public/data': typeof ApiPublicDataRoute
+  '/api/public/expenses': typeof ApiPublicExpensesRouteWithChildren
+  '/api/public/invoices': typeof ApiPublicInvoicesRouteWithChildren
+  '/api/public/payments': typeof ApiPublicPaymentsRouteWithChildren
+  '/api/public/quotes': typeof ApiPublicQuotesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/customers/$id': typeof ApiPublicCustomersIdRoute
+  '/api/public/expenses/$id': typeof ApiPublicExpensesIdRoute
+  '/api/public/invoices/$id': typeof ApiPublicInvoicesIdRoute
+  '/api/public/payments/$id': typeof ApiPublicPaymentsIdRoute
+  '/api/public/quotes/$id': typeof ApiPublicQuotesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/business': typeof ApiPublicBusinessRoute
+  '/api/public/customers': typeof ApiPublicCustomersRouteWithChildren
+  '/api/public/data': typeof ApiPublicDataRoute
+  '/api/public/expenses': typeof ApiPublicExpensesRouteWithChildren
+  '/api/public/invoices': typeof ApiPublicInvoicesRouteWithChildren
+  '/api/public/payments': typeof ApiPublicPaymentsRouteWithChildren
+  '/api/public/quotes': typeof ApiPublicQuotesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/customers/$id': typeof ApiPublicCustomersIdRoute
+  '/api/public/expenses/$id': typeof ApiPublicExpensesIdRoute
+  '/api/public/invoices/$id': typeof ApiPublicInvoicesIdRoute
+  '/api/public/payments/$id': typeof ApiPublicPaymentsIdRoute
+  '/api/public/quotes/$id': typeof ApiPublicQuotesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/business': typeof ApiPublicBusinessRoute
+  '/api/public/customers': typeof ApiPublicCustomersRouteWithChildren
+  '/api/public/data': typeof ApiPublicDataRoute
+  '/api/public/expenses': typeof ApiPublicExpensesRouteWithChildren
+  '/api/public/invoices': typeof ApiPublicInvoicesRouteWithChildren
+  '/api/public/payments': typeof ApiPublicPaymentsRouteWithChildren
+  '/api/public/quotes': typeof ApiPublicQuotesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/customers/$id': typeof ApiPublicCustomersIdRoute
+  '/api/public/expenses/$id': typeof ApiPublicExpensesIdRoute
+  '/api/public/invoices/$id': typeof ApiPublicInvoicesIdRoute
+  '/api/public/payments/$id': typeof ApiPublicPaymentsIdRoute
+  '/api/public/quotes/$id': typeof ApiPublicQuotesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/public/account'
+    | '/api/public/business'
+    | '/api/public/customers'
+    | '/api/public/data'
+    | '/api/public/expenses'
+    | '/api/public/invoices'
+    | '/api/public/payments'
+    | '/api/public/quotes'
+    | '/api/public/version'
+    | '/api/public/customers/$id'
+    | '/api/public/expenses/$id'
+    | '/api/public/invoices/$id'
+    | '/api/public/payments/$id'
+    | '/api/public/quotes/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/public/account'
+    | '/api/public/business'
+    | '/api/public/customers'
+    | '/api/public/data'
+    | '/api/public/expenses'
+    | '/api/public/invoices'
+    | '/api/public/payments'
+    | '/api/public/quotes'
+    | '/api/public/version'
+    | '/api/public/customers/$id'
+    | '/api/public/expenses/$id'
+    | '/api/public/invoices/$id'
+    | '/api/public/payments/$id'
+    | '/api/public/quotes/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/account'
+    | '/api/public/business'
+    | '/api/public/customers'
+    | '/api/public/data'
+    | '/api/public/expenses'
+    | '/api/public/invoices'
+    | '/api/public/payments'
+    | '/api/public/quotes'
+    | '/api/public/version'
+    | '/api/public/customers/$id'
+    | '/api/public/expenses/$id'
+    | '/api/public/invoices/$id'
+    | '/api/public/payments/$id'
+    | '/api/public/quotes/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicBusinessRoute: typeof ApiPublicBusinessRoute
+  ApiPublicCustomersRoute: typeof ApiPublicCustomersRouteWithChildren
+  ApiPublicDataRoute: typeof ApiPublicDataRoute
+  ApiPublicExpensesRoute: typeof ApiPublicExpensesRouteWithChildren
+  ApiPublicInvoicesRoute: typeof ApiPublicInvoicesRouteWithChildren
+  ApiPublicPaymentsRoute: typeof ApiPublicPaymentsRouteWithChildren
+  ApiPublicQuotesRoute: typeof ApiPublicQuotesRouteWithChildren
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +229,174 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/business': {
+      id: '/api/public/business'
+      path: '/api/public/business'
+      fullPath: '/api/public/business'
+      preLoaderRoute: typeof ApiPublicBusinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/customers': {
+      id: '/api/public/customers'
+      path: '/api/public/customers'
+      fullPath: '/api/public/customers'
+      preLoaderRoute: typeof ApiPublicCustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/data': {
+      id: '/api/public/data'
+      path: '/api/public/data'
+      fullPath: '/api/public/data'
+      preLoaderRoute: typeof ApiPublicDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/expenses': {
+      id: '/api/public/expenses'
+      path: '/api/public/expenses'
+      fullPath: '/api/public/expenses'
+      preLoaderRoute: typeof ApiPublicExpensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/invoices': {
+      id: '/api/public/invoices'
+      path: '/api/public/invoices'
+      fullPath: '/api/public/invoices'
+      preLoaderRoute: typeof ApiPublicInvoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments': {
+      id: '/api/public/payments'
+      path: '/api/public/payments'
+      fullPath: '/api/public/payments'
+      preLoaderRoute: typeof ApiPublicPaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/quotes': {
+      id: '/api/public/quotes'
+      path: '/api/public/quotes'
+      fullPath: '/api/public/quotes'
+      preLoaderRoute: typeof ApiPublicQuotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/customers/$id': {
+      id: '/api/public/customers/$id'
+      path: '/$id'
+      fullPath: '/api/public/customers/$id'
+      preLoaderRoute: typeof ApiPublicCustomersIdRouteImport
+      parentRoute: typeof ApiPublicCustomersRoute
+    }
+    '/api/public/expenses/$id': {
+      id: '/api/public/expenses/$id'
+      path: '/$id'
+      fullPath: '/api/public/expenses/$id'
+      preLoaderRoute: typeof ApiPublicExpensesIdRouteImport
+      parentRoute: typeof ApiPublicExpensesRoute
+    }
+    '/api/public/invoices/$id': {
+      id: '/api/public/invoices/$id'
+      path: '/$id'
+      fullPath: '/api/public/invoices/$id'
+      preLoaderRoute: typeof ApiPublicInvoicesIdRouteImport
+      parentRoute: typeof ApiPublicInvoicesRoute
+    }
+    '/api/public/payments/$id': {
+      id: '/api/public/payments/$id'
+      path: '/$id'
+      fullPath: '/api/public/payments/$id'
+      preLoaderRoute: typeof ApiPublicPaymentsIdRouteImport
+      parentRoute: typeof ApiPublicPaymentsRoute
+    }
+    '/api/public/quotes/$id': {
+      id: '/api/public/quotes/$id'
+      path: '/$id'
+      fullPath: '/api/public/quotes/$id'
+      preLoaderRoute: typeof ApiPublicQuotesIdRouteImport
+      parentRoute: typeof ApiPublicQuotesRoute
+    }
   }
 }
 
+interface ApiPublicCustomersRouteChildren {
+  ApiPublicCustomersIdRoute: typeof ApiPublicCustomersIdRoute
+}
+
+const ApiPublicCustomersRouteChildren: ApiPublicCustomersRouteChildren = {
+  ApiPublicCustomersIdRoute: ApiPublicCustomersIdRoute,
+}
+
+const ApiPublicCustomersRouteWithChildren =
+  ApiPublicCustomersRoute._addFileChildren(ApiPublicCustomersRouteChildren)
+
+interface ApiPublicExpensesRouteChildren {
+  ApiPublicExpensesIdRoute: typeof ApiPublicExpensesIdRoute
+}
+
+const ApiPublicExpensesRouteChildren: ApiPublicExpensesRouteChildren = {
+  ApiPublicExpensesIdRoute: ApiPublicExpensesIdRoute,
+}
+
+const ApiPublicExpensesRouteWithChildren =
+  ApiPublicExpensesRoute._addFileChildren(ApiPublicExpensesRouteChildren)
+
+interface ApiPublicInvoicesRouteChildren {
+  ApiPublicInvoicesIdRoute: typeof ApiPublicInvoicesIdRoute
+}
+
+const ApiPublicInvoicesRouteChildren: ApiPublicInvoicesRouteChildren = {
+  ApiPublicInvoicesIdRoute: ApiPublicInvoicesIdRoute,
+}
+
+const ApiPublicInvoicesRouteWithChildren =
+  ApiPublicInvoicesRoute._addFileChildren(ApiPublicInvoicesRouteChildren)
+
+interface ApiPublicPaymentsRouteChildren {
+  ApiPublicPaymentsIdRoute: typeof ApiPublicPaymentsIdRoute
+}
+
+const ApiPublicPaymentsRouteChildren: ApiPublicPaymentsRouteChildren = {
+  ApiPublicPaymentsIdRoute: ApiPublicPaymentsIdRoute,
+}
+
+const ApiPublicPaymentsRouteWithChildren =
+  ApiPublicPaymentsRoute._addFileChildren(ApiPublicPaymentsRouteChildren)
+
+interface ApiPublicQuotesRouteChildren {
+  ApiPublicQuotesIdRoute: typeof ApiPublicQuotesIdRoute
+}
+
+const ApiPublicQuotesRouteChildren: ApiPublicQuotesRouteChildren = {
+  ApiPublicQuotesIdRoute: ApiPublicQuotesIdRoute,
+}
+
+const ApiPublicQuotesRouteWithChildren = ApiPublicQuotesRoute._addFileChildren(
+  ApiPublicQuotesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicBusinessRoute: ApiPublicBusinessRoute,
+  ApiPublicCustomersRoute: ApiPublicCustomersRouteWithChildren,
+  ApiPublicDataRoute: ApiPublicDataRoute,
+  ApiPublicExpensesRoute: ApiPublicExpensesRouteWithChildren,
+  ApiPublicInvoicesRoute: ApiPublicInvoicesRouteWithChildren,
+  ApiPublicPaymentsRoute: ApiPublicPaymentsRouteWithChildren,
+  ApiPublicQuotesRoute: ApiPublicQuotesRouteWithChildren,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

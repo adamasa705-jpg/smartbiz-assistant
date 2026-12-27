@@ -9,7 +9,7 @@ import { useToast } from "@/components/ui/Toast";
 import { CURRENCY_LABEL } from "@/lib/config";
 import { success } from "@/lib/haptics";
 import { dayKey, fromDay, invoiceLines, money, parseAmount } from "@/lib/ledger";
-import { PAYMENT_METHODS } from "@/lib/seed";
+import { PAYMENT_METHODS } from "@/lib/config";
 import { actions, newId, today, useData } from "@/lib/store";
 
 export default function NewPayment() {

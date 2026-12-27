@@ -127,21 +127,6 @@ export default function Overview() {
             ))
           )}
         </View>
-
-        {data.demo ? (
-          <View className="mx-margin mt-group gap-item rounded-hero bg-card p-inset">
-            <Text className="text-[15px] text-muted-foreground">These are example entries.</Text>
-            <Button
-              variant="tinted"
-              onPress={() => {
-                const undo = actions.clearExamples();
-                toast.show({ message: "Examples cleared", action: { label: "Undo", onPress: undo } });
-              }}
-            >
-              Clear examples and start fresh
-            </Button>
-          </View>
-        ) : null}
       </ScrollView>
       <TabActionFab action={tabAction} />
     </View>

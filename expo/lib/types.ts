@@ -45,6 +45,4 @@ export type Data = {
   expenses: Expense[];
   payments: Payment[];
   categories: string[];
-  /** True while the example entries are still in the lists. */
-  demo: boolean;
 };

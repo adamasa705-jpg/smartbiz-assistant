@@ -28,6 +28,7 @@ export default function More() {
     { title: "Payments", subtitle: "Money received and balances still open", symbol: "banknote", href: "/payments", value: String(data.payments.length) },
     { title: "All transactions", subtitle: "Every payment and expense, searchable", symbol: "list.bullet", href: "/transactions" },
     { title: "Business details", subtitle: data.business.name, symbol: "storefront", href: "/business" },
+    { title: "Account", subtitle: "Sign out or delete your account", symbol: "person.circle", href: "/account" },
   ];
 
   return (

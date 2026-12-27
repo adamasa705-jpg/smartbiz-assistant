@@ -17,7 +17,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -56,6 +56,18 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   const scheme = useAppColorScheme();
+  const c = useThemeColors();
+  // Pages that open over the tabs carry the native bar; forms slide up as their own task.
+  const bar = {
+    headerShown: true,
+    headerShadowVisible: false,
+    headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
+    headerTintColor: c.primary,
+    headerTitleStyle: { color: c.foreground },
+    headerBackButtonDisplayMode: "minimal",
+    contentStyle: { backgroundColor: c.background },
+  } as const;
+  const form = { ...bar, presentation: "modal" } as const;
   const entranceReady = useEntranceReady();
 
   useLayoutEffect(() => {
@@ -91,7 +103,24 @@ export default function RootLayout() {
                       headerShown: false,
                       ...platformStackOptions,
                     }}
-                  />
+                  >
+                    <Stack.Screen name="(tabs)" />
+                    <Stack.Screen name="invoice/[id]" options={{ ...bar, title: "Invoice" }} />
+                    <Stack.Screen name="quote/[id]" options={{ ...bar, title: "Quotation" }} />
+                    <Stack.Screen name="customer/[id]" options={{ ...bar, title: "Customer" }} />
+                    <Stack.Screen name="customers" options={{ ...bar, title: "Customers" }} />
+                    <Stack.Screen name="quotes" options={{ ...bar, title: "Quotations" }} />
+                    <Stack.Screen name="payments" options={{ ...bar, title: "Payments" }} />
+                    <Stack.Screen name="transactions" options={{ ...bar, title: "All transactions" }} />
+                    <Stack.Screen name="plan" options={{ ...bar, title: "Plans" }} />
+                    <Stack.Screen name="new" options={{ ...form, title: "New" }} />
+                    <Stack.Screen name="invoice/edit" options={{ ...form, title: "Invoice" }} />
+                    <Stack.Screen name="quote/edit" options={{ ...form, title: "Quotation" }} />
+                    <Stack.Screen name="customer/edit" options={{ ...form, title: "Customer" }} />
+                    <Stack.Screen name="expense/edit" options={{ ...form, title: "Expense" }} />
+                    <Stack.Screen name="payment/new" options={{ ...form, title: "Record payment" }} />
+                    <Stack.Screen name="business" options={{ ...form, title: "Business details" }} />
+                  </Stack>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>
